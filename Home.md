@@ -1,6 +1,6 @@
 # Welcome to the Omnipede wiki!
 Here you kind find all sorts of things related to Omnipede.
-- How To Use
+- [How To Use](https://github.com/Henry-314159/Omnipede/wiki#how-to-use)
 - Config File
 - Changelog
 - Plans
