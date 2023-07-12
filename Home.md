@@ -31,9 +31,10 @@ Total Run Time: 00:00:00.7679507
     1. `Add:` has the position of where you will move the pice to
     2. One `Remove:` has the position of the piece you want to move
     3. The other `Remove:` has the position of the piece you are capturing
-5. Move the piece from the `Remove:` postion to the `Add:` position
-      1. You can turn on perspective mode and look strat down to acuratly find the positions on the board
-      2. Match the text after `"type":` with the `Add:` to know wich `Remove` you should be moving the piece from
+5. Move the piece from the `Remove:` position to the `Add:` position
+     1. You can turn on perspective mode and look strat down to acuratly find the positions on the board
+     2. Match the text after `"type":` with the `Add:` to know wich `Remove` you should be moving the piece from
+     3. In this example it want's you to move the white pawn on (5, 4) to (4, 5), capturing the black pawn on (4, 5)
 6. Press any key to close the application
 ### Config
 To edit the config, open omnipede-config.json, the default settings should be:
