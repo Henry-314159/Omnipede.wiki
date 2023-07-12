@@ -1,4 +1,4 @@
-# Welcome to the Omnipede wiki!
+# Welcome to the Omnipede Wiki!
 Here you kind find all sorts of things related to Omnipede.
 - [How to use](#How-to-use)
      - [Basic use](#Basic-use)
