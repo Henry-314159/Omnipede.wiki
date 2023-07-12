@@ -1,4 +1,3 @@
-# How To Use
 1. Press the "Copy Game" button in the pause menu
 2. Paste the game into omnipede-input.json
 3. Run omnipede.exe
