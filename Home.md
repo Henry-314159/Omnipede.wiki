@@ -63,6 +63,7 @@ These things only apply to the moves it thinks can be made so if the game pasted
 ### V0.1.1
 - Fixed a bug that caused a crash when loading some games
 - Added `errorDetection` to the config
+- Added `Moves Searched` when running the program
 ### V0.1.0
 - First version
 ## Plans
