@@ -36,7 +36,7 @@ Total Run Time: 00:00:00.7679507
       2. Match the text after `"type":` with the `Add:` to know wich `Remove` you should be moving the piece from
 6. Press any key to close the application
 ### Config
-To edit the config open omnipede-config.json, the default settings should be:
+To edit the config, open omnipede-config.json, the default settings should be:
 ```
 {"depth":"2","filePath":".\\omnipede-input.json","errorDetection":"true"}
 ```
