@@ -61,6 +61,7 @@ These things only apply to the moves it thinks can be made so if the game pasted
 ## Changelog
 ### V0.1.1
 - Fixed a bug that caused a crash when loading some games
+- Added `errorDetection` to the config
 ### V0.1.0
 - First version
 ## Plans
