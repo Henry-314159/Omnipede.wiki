@@ -1,12 +1,16 @@
 # Welcome to the Omnipede wiki!
 Here you kind find all sorts of things related to Omnipede.
-- [How to use](#How to use)
-- [Things that don't work yet](https://github.com/Henry-314159/Omnipede/wiki#things-that-dont-work-yet)
-- Config File
-- Changelog
-- Plans
+- [How to use](#How-to-use)
+     - [Basic use](#Basic-use)
+     - [Config](#Config)
+- [Things that don't work yet](#Things-that-dont-work-yet)
+- [Changelog](#Changelog)
+- [Plans](#Plans)
 ## How to use
-### Basic Use
+Here you kind find all sorts of things related to using Omnipede.
+- [Basic use](#Basic-use)
+- [Config](#Config)
+### Basic use
 1. Press the "Copy Game" button in the pause menu
 2. Paste the game into omnipede-input.json
 3. Run omnipede.exe
@@ -31,10 +35,40 @@ Total Run Time: 00:00:00.7679507
       1. You can turn on perspective mode and look strat down to acuratly find the positions on the board
       2. Match the text after `"type":` with the `Add:` to know wich `Remove` you should be moving the piece from
 6. Press any key to close the application
-# Config file
-stuff about config
+### Config
+To edit the config open omnipede-config.json, the default settings should be:
+```
+{"depth":"2","filePath":".\\omnipede-input.json","errorDetection":"true"}
+```
+- `depth` controls how many turns deep it searches
+     - Default value: 2
+     - Value type: any integer bigger then 0
+     - Larger values makes the moves better
+     - Larger values makes it take longer
+- `filePath` controls  the file path for the input 
+     - Default value: .\\omnipede-input.json
+     - Value type: the file path to a json file congaing a valid game state.
+- `errorDetection` controls whether the program checks for an _**extremely**_ bad error that probably won't happen in the current version
+     - Default value: true
+     - Value type: boolean (true or false)
+     - Having this value be false makes the program much faster
+     - I recommend making the value false if you mess around with the source code
 ## Things that don't work yet
 These things only apply to the moves it thinks can be made so if the game pasted in has pawn promotion it **_should_** know what happened
 - It doesn't know that pawns can promote
 - It assumes that it is always playing Limit 7
 - It might not always obey check rules, but I think as long as depth >=2 it should work
+## Changelog
+### V0.1.1
+- Fixed a bug that caused a crash when loading some games
+### V0.1.0
+- First version
+## Plans
+- Refactor code, this is all  internal and shouldn't effect the behavior too much
+     - Config system
+     - Json decoder
+     - Move lister (make it list possible turn instead of possible positions for better performance)
+     - Engine (make it work with the new move lister)
+- Make things work
+     - make it know that it can promote pawns
+     - make it know how to play infinite movement games
