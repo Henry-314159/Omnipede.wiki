@@ -39,13 +39,22 @@ Total Run Time: 00:00:00.7679507
 ### Config
 To edit the config, open omnipede-config.json, the default settings should be:
 ```
-{"depth":"2","filePath":".\\omnipede-input.json","errorDetection":"true"}
+{"depth":"2","lineLength":"1","movesSearchedFrequency":"1000","filePath":".\\omnipede-input.json","errorDetection":"false"}
 ```
 - `depth` controls how many turns deep it searches
      - Default value: 2
      - Value type: any integer bigger then 0
      - Larger values makes the moves better
      - Larger values makes it take longer
+- `lineLength` controls how many times it will play it's self
+     - Default value: 2
+     - Value type: any integer bigger then 0
+- `movesSearchedFrequency` controls how many often it will put `Moves Searched: [int movesSearched]` into the console
+     - Default value: 1000
+     - Value type: any integer bigger then -2
+     - Puts `Moves Searched: [int movesSearched]` into the console when `[int movesSearched]` is divisible by `movesSearchedFrequency`
+     - 0 will never put `Moves Searched: [int movesSearched]` into the console, but it will still put the total moves searched into the console
+     - -1 will disable the system entirely
 - `filePath` controls  the file path for the input 
      - Default value: .\\omnipede-input.json
      - Value type: the file path to a json file congaing a valid game state.
@@ -53,13 +62,18 @@ To edit the config, open omnipede-config.json, the default settings should be:
      - Default value: true
      - Value type: boolean (true or false)
      - Having this value be false makes the program much faster
-     - I recommend making the value false if you mess around with the source code
+     - I recommend making the value true if you mess around with the source code
 ## Things that don't work yet
 These things only apply to the moves it thinks can be made so if the game pasted in has pawn promotion it **_should_** know what happened
 - It doesn't know that pawns can promote
 - It assumes that it is always playing Limit 7
 - It might not always obey check rules, but I think as long as depth >=2 it should work
 ## Changelog
+### V0.1.2
+- Added Lines, you can now make the engine play it's self automaticly
+     - Added `lineLength` config option
+- Added `movesSearchedFrequency` config option
+- Refactored config system
 ### V0.1.1
 - Fixed a bug that caused a crash when loading some games
 - Added `errorDetection` to the config
@@ -68,7 +82,6 @@ These things only apply to the moves it thinks can be made so if the game pasted
 - First version
 ## Plans
 - Refactor code, this is all  internal and shouldn't effect the behavior too much
-     - Config system
      - Json decoder
      - Move lister (make it list possible turn instead of possible positions for better performance)
      - Engine (make it work with the new move lister)
