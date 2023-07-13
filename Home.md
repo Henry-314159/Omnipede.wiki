@@ -45,16 +45,31 @@ To edit the config, open omnipede-config.json, the default settings should be:
      - Default value: 2
      - Value type: any integer bigger then 0
      - Larger values makes the moves better
-     - Larger values makes it take longer
+     - Biggest performance impact
+          - `depth = 2` `Total Run Time: 00:00:00.7942125`
+          - `depth = 3` `Total Run Time: 00:00:29.7451486`
+          - `depth = 4` `Total Run Time: 00:32:50.9531744`
 - `lineLength` controls how many times it will play it's self
      - Default value: 2
      - Value type: any integer bigger then 0
+     - Large performance impact
+          - `lineLength =   1` `Total Run Time: 00:00:00.3535219`
+          - `lineLength =   5` `Total Run Time: 00:00:00.7960417`
+          - `lineLength =  50` `Total Run Time: 00:00:04.2881493`
+          - `lineLength = 500` `Total Run Time: 00:00:34.4056641`
 - `movesSearchedFrequency` controls how often it will put `Moves Searched: [int movesSearched]` into the console
      - Default value: 1000
      - Value type: any integer bigger then -2
      - Puts `Moves Searched: [int movesSearched]` into the console when `[int movesSearched]` is divisible by `movesSearchedFrequency`
      - 0 will never put `Moves Searched: [int movesSearched]` into the console, but it will still put the total moves searched into the console
      - -1 will disable the system entirely
+     - Medium performance impact
+          - `movesSearchedFrequency =   -1` `Total Run Time: 00:00:00.7769096`
+          - `movesSearchedFrequency =    0` `Total Run Time: 00:00:00.8263231`
+          - `movesSearchedFrequency = 1000` `Total Run Time: 00:00:00.8418260`
+          - `movesSearchedFrequency =  100` `Total Run Time: 00:00:00.8320803`
+          - `movesSearchedFrequency =   10` `Total Run Time: 00:00:02.1836540`
+          - `movesSearchedFrequency =    1` `Total Run Time: 00:00:05.1798149`
 - `filePath` controls  the file path for the input 
      - Default value: .\\omnipede-input.json
      - Value type: the file path to a json file congaing a valid game state.
@@ -63,6 +78,9 @@ To edit the config, open omnipede-config.json, the default settings should be:
      - Value type: boolean (true or false)
      - Having this value be false makes the program much faster
      - I recommend making the value true if you mess around with the source code
+     - Medium performance impact
+          - `errorDetection = false` `Total Run Time: 00:00:00.7833702`
+          - `errorDetection =  true` `Total Run Time: 00:00:01.2679155`
 ## Things that don't work yet
 These things only apply to the moves it thinks can be made so if the game pasted in has pawn promotion it **_should_** know what happened
 - It doesn't know that pawns can promote
