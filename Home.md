@@ -87,17 +87,7 @@ These things only apply to the moves it thinks can be made so if the game pasted
 - It assumes that it is always playing Limit 7
 - It might not always obey check rules, but I think as long as depth >=2 it should work
 ## Changelog
-### V0.1.2
-- Added Lines, you can now make the engine play it's self automaticly
-     - Added `lineLength` config option
-- Added `movesSearchedFrequency` config option
-- Refactored config system
-### V0.1.1
-- Fixed a bug that caused a crash when loading some games
-- Added `errorDetection` to the config
-- Added `Moves Searched` when running the program
-### V0.1.0
-- First version
+stuff soon ish
 ## Plans
 - Refactor code, this is all  internal and shouldn't effect the behavior too much
      - Json decoder
