@@ -49,7 +49,7 @@ To edit the config, open omnipede-config.json, the default settings should be:
 - `lineLength` controls how many times it will play it's self
      - Default value: 2
      - Value type: any integer bigger then 0
-- `movesSearchedFrequency` controls how many often it will put `Moves Searched: [int movesSearched]` into the console
+- `movesSearchedFrequency` controls how often it will put `Moves Searched: [int movesSearched]` into the console
      - Default value: 1000
      - Value type: any integer bigger then -2
      - Puts `Moves Searched: [int movesSearched]` into the console when `[int movesSearched]` is divisible by `movesSearchedFrequency`
