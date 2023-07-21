@@ -1,8 +1,8 @@
 # Welcome to the Omnipede Wiki!
 This is the one-stop shop for information about Omnipede, here are some important things:
-- [How to download Omnipede](#How-to-download-Omnipede)
-- [How to use Omnipede](#How-to-use-Omnipede)
-- [Limitations](#Limitations)
+- [How to download Omnipede](#how-to-download-omnipede)
+- [How to use Omnipede](#how-to-use-omnipede)
+- [Limitations](#limitations)
 ## How to download Omnipede
 There are 2 ways to download Omnipede 
 1. [Downloading the latest release](#downloading-the-latest-release)
