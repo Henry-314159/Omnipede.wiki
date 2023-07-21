@@ -1,102 +1,149 @@
 # Welcome to the Omnipede Wiki!
-**_THIS WIKI IS OUT OF DATE, I WILL UPDATE IT AS SOON AS I CAN BUT RIGHT NOW IT IS OUT OF DATE_**
+This is the one-stop shop for information about Omnipede, here are some important things:
+- [How to download Omnipede](#How-to-download-Omnipede)
+- [How to use Omnipede](#How-to-use-Omnipede)
+- [Limitations](#Limitations)
+## How to download Omnipede
+There are 2 ways to download Omnipede 
+1. [Downloading the latest release](#downloading-the-latest-release)
+2. [Downloading the source code](#Downloading-the-source-code)
+- Right now there are only windows releases, but that may change in the future
+- Releases are easier to download
+- Downloading the source code allows you to mess with it
 
-Here you kind find all sorts of things related to Omnipede.
-- [How to use](#How-to-use)
-     - [Basic use](#Basic-use)
-     - [Config](#Config)
-- [Things that don't work yet](#Things-that-dont-work-yet)
-- [Changelog](#Changelog)
-- [Plans](#Plans)
-## How to use
-This is a guide for using Omnipede
-- [Downloading and Running](#Downloading-and-Running)
-- [Basic use](#Basic-use)
-- [Config](#Config)
-### Downloading and Running
-### Basic use
-1. Press the "Copy Game" button in the pause menu
-2. Paste the game into omnipede-input.json
+
+### Downloading the latest release
+1. Download the [latest release](https://github.com/Henry-314159/Omnipede/releases/latest)
+    - You only need `omnipede-win-x64-v[version].zip` or `omnipede-win-x86-v[version].zip`
+2. Unzip the file
 3. Run omnipede.exe
+
+### Downloading the source code
+1. Download the source code
+    1. The zip file can be found in the [latest release](https://github.com/Henry-314159/Omnipede/releases/latest)
+2. Unzip the file
+3. Download [.NET 7.0](https://dotnet.microsoft.com/en-us/download)
+4. Run omnipede.exe
+5. (optional) Open the folder in VScode if you want to mess with the source code
+
+## How to use Omnipede
+- [Reading the output](#Reading-the-output)
+- [Using the input](#Using-the-input)
+- [Messing with the config](#Messing-with-the-config)
+
+### Reading the output
+If everything is working the output should look something like this:
 ```
-Config Loaded:
-     Depth: 2
-     File Path: .\omnipede-input.json
-Position Decoded
-Starting Search For "Best" Move
-Move Found:
-     Position Value: 0
-     Add: {"xCoord":4,"yCoord":5,"type":"pawnsW","hasMoved":true}
-     Remove: {"xCoord":4,"yCoord":5,"type":"pawnsB","hasMoved":true}
-     Remove: {"xCoord":5,"yCoord":4,"type":"pawnsW","hasMoved":true}
-Total Run Time: 00:00:00.7679507
+Loading Config:
+    maxDepth: 2
+    maxTimeMiliseconds: 15000
+Ply:
+    startX: 5
+    startY: 1
+    endX: 4
+    endY: 0
+    pieceToMoveIndex: 0
+    hasMoved: False
+    piecesToAdd: 0
+    piecesToRemove: 0
+    startBinary: 10000000000000110
+    endBinary: 10000000000000110
+Ply Value: 0
+Depth: 1
+Ply:
+    startX: 5
+    startY: 1
+    endX: 4
+    endY: 0
+    pieceToMoveIndex: 0
+    hasMoved: False
+    piecesToAdd: 0
+    piecesToRemove: 0
+    startBinary: 10000000000000110
+    endBinary: 10000000000000110
+Ply Value: 0
+Depth: 2
+00:00:00.0588891 - Config Loading Time
+00:00:00.0282412 - Game State Decoding Time
+00:00:00.0426284 - Search Time
+00:00:00.1297594 - Total Run Time
 ```
-4. Find `Add:` and `Remove:` in the output
-    1. `Add:` has the position of where you will move the pice to
-    2. One `Remove:` has the position of the piece you want to move
-    3. The other `Remove:` has the position of the piece you are capturing
-5. Move the piece from the `Remove:` position to the `Add:` position
-     1. You can turn on perspective mode and look strat down to acuratly find the positions on the board
-     2. Match the text after `"type":` with the `Add:` to know wich `Remove` you should be moving the piece from
-     3. In this example it want's you to move the white pawn on (5, 4) to (4, 5), capturing the black pawn on (4, 5)
-6. Press any key to close the application
-### Config
-To edit the config, open omnipede-config.json, the default settings should be:
+
+On the infinite chess website, at the top of the screen there is a box that displays the cords of your mouse. the move the engine wants you to make is moving the piece form the `startX` and `startY` to `endX` and `endY`
+
+You will notice that there are multiple plies shown; the most recent one is the one that it thinks should be played. the reason for this is that the program first searches at `depth: 1` then `depth: 2` until it runs out of time or it reaches the max depth.
+
 ```
-{"depth":"2","lineLength":"1","movesSearchedFrequency":"1000","filePath":".\\omnipede-input.json","errorDetection":"false"}
+Loading Config:
+    maxDepth: 2
+    maxTimeMiliseconds: 15000
 ```
-- `depth` controls how many turns deep it searches
-     - Default value: 2
-     - Value type: any integer bigger then 0
-     - Larger values makes the moves better
-     - Biggest performance impact
-          - `depth = 2` `Total Run Time: 00:00:00.7942125`
-          - `depth = 3` `Total Run Time: 00:00:29.7451486`
-          - `depth = 4` `Total Run Time: 00:32:50.9531744`
-- `lineLength` controls how many times it will play it's self
-     - Default value: 2
-     - Value type: any integer bigger then 0
-     - Large performance impact
-          - `lineLength =   1` `Total Run Time: 00:00:00.3535219`
-          - `lineLength =   5` `Total Run Time: 00:00:00.7960417`
-          - `lineLength =  50` `Total Run Time: 00:00:04.2881493`
-          - `lineLength = 500` `Total Run Time: 00:00:34.4056641`
-- `movesSearchedFrequency` controls how often it will put `Moves Searched: [int movesSearched]` into the console
-     - Default value: 1000
-     - Value type: any integer bigger then -2
-     - Puts `Moves Searched: [int movesSearched]` into the console when `[int movesSearched]` is divisible by `movesSearchedFrequency`
-     - 0 will never put `Moves Searched: [int movesSearched]` into the console, but it will still put the total moves searched into the console
-     - -1 will disable the system entirely
-     - Medium performance impact
-          - `movesSearchedFrequency =   -1` `Total Run Time: 00:00:00.7769096`
-          - `movesSearchedFrequency =    0` `Total Run Time: 00:00:00.8263231`
-          - `movesSearchedFrequency = 1000` `Total Run Time: 00:00:00.8418260`
-          - `movesSearchedFrequency =  100` `Total Run Time: 00:00:00.8320803`
-          - `movesSearchedFrequency =   10` `Total Run Time: 00:00:02.1836540`
-          - `movesSearchedFrequency =    1` `Total Run Time: 00:00:05.1798149`
-- `filePath` controls  the file path for the input 
-     - Default value: .\\omnipede-input.json
-     - Value type: the file path to a json file congaing a valid game state.
-- `errorDetection` controls whether the program checks for an _**extremely**_ bad error that probably won't happen in the current version
-     - Default value: true
-     - Value type: boolean (true or false)
-     - Having this value be false makes the program much faster
-     - I recommend making the value true if you mess around with the source code
-     - Medium performance impact
-          - `errorDetection = false` `Total Run Time: 00:00:00.7833702`
-          - `errorDetection =  true` `Total Run Time: 00:00:01.2679155`
-## Things that don't work yet
-These things only apply to the moves it thinks can be made so if the game pasted in has pawn promotion it **_should_** know what happened
-- It doesn't know that pawns can promote
-- It assumes that it is always playing Limit 7
-- It might not always obey check rules, but I think as long as depth >=2 it should work
-## Changelog
-stuff soon ish
-## Plans
-- Refactor code, this is all  internal and shouldn't effect the behavior too much
-     - Json decoder
-     - Move lister (make it list possible turn instead of possible positions for better performance)
-     - Engine (make it work with the new move lister)
-- Make things work
-     - make it know that it can promote pawns
-     - make it know how to play infinite movement games
+This part of the output displays the current config options.
+
+```
+Ply:
+    startX: 5
+    startY: 1
+    endX: 4
+    endY: 0
+    pieceToMoveIndex: 0
+    hasMoved: False
+    piecesToAdd: 0
+    piecesToRemove: 0
+    startBinary: 10000000000000110
+    endBinary: 10000000000000110
+Ply Value: 0
+Depth: 2
+```
+This part of the output  displays information about the ply it thinks should be played. 
+
+`startX` is the x coordinate of the piece it wants you to move
+
+`startY` is the y coordinate of the piece it wants you to move
+
+`endX` is the x coordinate of the square it wants you to move the piece to
+
+`endY` is the y coordinate of the square it wants you to move the piece to
+
+`Ply Value` is how good it thinks the move is, positive value means white is winning, negative value means black is winning.
+
+`Depth` is the depth of the search in plies
+
+```
+00:00:00.0588891 - Config Loading Time
+00:00:00.0282412 - Game State Decoding Time
+00:00:00.0426284 - Search Time
+00:00:00.1297594 - Total Run Time
+```
+This part of the output displays how long the various parts of the program took.
+
+### Using the input
+1. In the pause menu press the `Copy Game` button
+2. Open `omnipede-input.json` in any text editor
+3. Delete everything that is already there
+4. Paste in the game
+
+Quick Tip: in most text editors, you can combine steps 3 and 4 by pressing `Ctrl`+`A` then `Ctrl`+`V` to quickly select everything and replace it with the contents of your clipboard
+
+![image](https://github.com/Henry-314159/Omnipede/assets/136290381/6d97b7ce-6a34-449b-9bbc-1d8b7c3e9340)
+
+
+
+### Messing with the config
+```
+{"maxDepth":2,"maxTimeMiliseconds":15000}
+```
+- `maxDepth`
+    - Default value: 2
+    - Unit: plies
+    - How far the program will try and search into the future
+- `maxTimeMiliseconds`
+    - Default value: 15000
+    - Unit: milliseconds
+    - The time at which the program will automatically stop the search
+    - After the search is canceled it may take extra time to stop the program
+    - if you have a max depth of over 100 it may take awhile to cancel every search
+## Limitations
+- Because I haven't made infinite sliding movement work, when the slide limit is set to Infinite, it will set it's sliding limit to 50
+- It doesn't fully grasp the concept of check, it knows that if a king gets taken, then the game ends and it's really bad for the player who lost their king, so it **_should_** follow check rules if depth>=2
+- Draws probably cause problems (I haven't tested them yet)
