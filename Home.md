@@ -1,4 +1,6 @@
 # Welcome to the Omnipede Wiki!
+**_THIS WIKI IS OUT OF DATE, I WILL UPDATE IT AS SOON AS I CAN BUT RIGHT NOW IT IS OUT OF DATE_**
+
 Here you kind find all sorts of things related to Omnipede.
 - [How to use](#How-to-use)
      - [Basic use](#Basic-use)
@@ -7,9 +9,11 @@ Here you kind find all sorts of things related to Omnipede.
 - [Changelog](#Changelog)
 - [Plans](#Plans)
 ## How to use
-Here you kind find all sorts of things related to using Omnipede.
+This is a guide for using Omnipede
+- [Downloading and Running](#Downloading-and-Running)
 - [Basic use](#Basic-use)
 - [Config](#Config)
+### Downloading and Running
 ### Basic use
 1. Press the "Copy Game" button in the pause menu
 2. Paste the game into omnipede-input.json
